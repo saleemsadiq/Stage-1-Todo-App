@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage 1 Todo Card</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <article data-testid="test-todo-card" id="todo-card" class="card">
+
+            <div id="view-mode" class="mode-section active">
+
+                <header class="card-header">
+                    <div class="title-row">
+                        <input
+                            type="checkbox"
+                            id="complete-toggle"
+                            data-testid="test-todo-complete-toggle"
+                            aria-label="Mark task as done"
+                        >
+                        <h2 data-testid="test-todo-title" id="todo-title"></h2>
+                        <span data-testid="test-todo-priority-indicator" id="priority-dot" class="priority-dot" aria-hidden="true"></span>
+                    </div>
+                    <span data-testid="test-todo-priority" id="priority-display" class="badge priority-badge"></span>
+                </header>
+
+                <div class="metadata">
+                    <div class="time-container">
+                        <time data-testid="test-todo-due-date" id="due-date-display"></time>
+                        <time data-testid="test-todo-time-remaining" id="time-remaining-display" aria-live="polite" class="time-text"></time>
+                        <span data-testid="test-todo-overdue-indicator" id="overdue-badge" class="badge overdue-badge hidden">OVERDUE</span>
+                    </div>
+
+                    <select data-testid="test-todo-status-control" id="status-control" aria-label="Update task status">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Done">Done</option>
+                    </select>
+                </div>
+
+                <div class="description-wrapper">
+                    <button data-testid="test-todo-expand-toggle" id="expand-toggle" aria-expanded="false" aria-controls="collapsible-desc">
+                        Show Description
+                    </button>
+                    <div data-testid="test-todo-collapsible-section" id="collapsible-desc" class="collapsible-content collapsed">
+                        <p data-testid="test-todo-description" id="todo-desc"></p>
+                    </div>
+                </div>
+
+                <ul role="list" data-testid="test-todo-tags" class="tags">
+                    <li data-testid="test-todo-tag-work" class="tag bg-blue">Work</li>
+                    <li data-testid="test-todo-tag-urgent" class="tag bg-red">Urgent</li>
+                </ul>
+
+                <footer class="card-footer">
+                    <button data-testid="test-todo-edit-button" id="edit-btn"> <img src="edit.png" alt="edit-btn" class="edit-img">Edit</button>
+                    <button data-testid="test-todo-delete-button" id="delete-btn"> <img src="delete.png" alt="delete-btn" class="delete-img">Delete</button>
+                </footer>
+            </div>
+
+            <form data-testid="test-todo-edit-form" id="edit-form" class="mode-section" onsubmit="return false;">
+
+                <div class="form-group">
+                    <label for="edit-title">Title</label>
+                    <input type="text" data-testid="test-todo-edit-title-input" id="edit-title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-desc">Description</label>
+                    <textarea data-testid="test-todo-edit-description-input" id="edit-desc" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-priority">Priority</label>
+                        <select data-testid="test-todo-edit-priority-select" id="edit-priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-date">Due Date</label>
+                        <input type="datetime-local" data-testid="test-todo-edit-due-date-input" id="edit-date" required>
+                    </div>
+                </div>
+
+                <footer class="card-footer form-footer">
+                    <button type="button" data-testid="test-todo-cancel-button" id="cancel-btn">Cancel</button>
+                    <button type="submit" data-testid="test-todo-save-button" id="save-btn" class="primary-btn">Save</button>
+                </footer>
+            </form>
+
+        </article>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
